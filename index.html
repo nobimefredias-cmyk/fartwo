@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Farnèse 19 ans</title>
+<style>
+body{
+margin:0;
+overflow:hidden;
+text-align:center;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#1a0633,#8f5bff);
+}
+
+h1{
+margin-top:40px;
+font-size:52px;
+color:white;
+animation:pulse 2s infinite alternate;
+}
+
+@keyframes pulse{
+from{transform:scale(1);}
+to{transform:scale(1.08);}
+}
+
+#subtitle{
+color:#ffd6f7;
+font-size:30px;
+margin-top:10px;
+}
+
+#message{
+display:none;
+margin-top:30px;
+font-size:34px;
+color:white;
+animation:fadein 3s forwards;
+}
+
+#major{
+display:none;
+font-size:40px;
+margin-top:20px;
+color:#ffdf6e;
+animation:fadein 4s forwards;
+}
+
+@keyframes fadein{
+from{opacity:0;transform:translateY(30px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+#cake{
+margin:auto;
+margin-top:50px;
+width:240px;
+height:130px;
+background:#ffb6c1;
+border-radius:18px;
+position:relative;
+}
+
+.candle{
+width:12px;
+height:45px;
+background:white;
+position:absolute;
+top:-40px;
+}
+
+.flame{
+width:14px;
+height:20px;
+background:orange;
+border-radius:50%;
+position:absolute;
+top:-18px;
+left:-1px;
+animation:flicker .4s infinite alternate;
+}
+
+@keyframes flicker{
+from{transform:scale(1);}
+to{transform:scale(1.2);}
+}
+
+#c1{left:40px;}
+#c2{left:80px;}
+#c3{left:120px;}
+#c4{left:160px;}
+#c5{left:200px;}
+
+button{
+margin-top:35px;
+padding:16px 30px;
+font-size:22px;
+border:none;
+border-radius:20px;
+background:white;
+cursor:pointer;
+}
+
+.balloon{
+position:absolute;
+bottom:-100px;
+width:60px;
+height:80px;
+border-radius:50%;
+animation:fly 10s linear infinite;
+}
+
+@keyframes fly{
+from{transform:translateY(0);}
+to{transform:translateY(-1200px);}
+}
+
+#b1{left:12%;background:red;}
+#b2{left:32%;background:gold;}
+#b3{left:55%;background:cyan;}
+#b4{left:78%;background:lime;}
+
+.star{
+position:absolute;
+color:white;
+font-size:20px;
+animation:twinkle 1.4s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.3;}
+to{opacity:1;}
+}
+
+.firework{
+position:absolute;
+font-size:50px;
+animation:explode 2s forwards;
+}
+
+@keyframes explode{
+from{opacity:1;transform:scale(0);}
+to{opacity:0;transform:scale(3);}
+}
+
+.confetti{
+position:absolute;
+font-size:18px;
+animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+from{transform:translateY(-50px) rotate(0deg);}
+to{transform:translateY(800px) rotate(360deg);opacity:0;}
+}
+
+#countdown{
+font-size:48px;
+color:white;
+margin-top:20px;
+display:none;
+}
+</style>
+</head>
+<body>
+
+<h1>🎉 Joyeux 19 ans Farnèse 🎂</h1>
+<div id="subtitle">Une nuit de confettis pour tes 19 printemps ✨</div>
+
+<div id="countdown"></div>
+
+<div id="cake">
+<div class="candle" id="c1"><div class="flame"></div></div>
+<div class="candle" id="c2"><div class="flame"></div></div>
+<div class="candle" id="c3"><div class="flame"></div></div>
+<div class="candle" id="c4"><div class="flame"></div></div>
+<div class="candle" id="c5"><div class="flame"></div></div>
+</div>
+
+<button onclick="lancerSequence()">Souffler les bougies</button>
+
+<div id="message">🎊 Farnèse, hmm ce pain là 🤭🤭🤭 ? C'est pas n'importe qui 🎊</div>
+<div id="major">😏 Tu es enfin majeure...</div>
+
+<div class="balloon" id="b1"></div>
+<div class="balloon" id="b2"></div>
+<div class="balloon" id="b3"></div>
+<div class="balloon" id="b4"></div>
+
+<audio id="music" loop>
+<source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function lancerSequence(){
+let music=document.getElementById('music');
+music.play().catch(()=>{});
+
+let countdown=document.getElementById('countdown');
+countdown.style.display='block';
+
+let t=3;
+countdown.innerHTML=t;
+
+let interval=setInterval(()=>{
+t--;
+if(t>0){
+countdown.innerHTML=t;
+}else{
+clearInterval(interval);
+countdown.innerHTML="🔥 GO !";
+setTimeout(souffler,800);
+}
+},1000);
+}
+
+function souffler(){
+
+document.querySelectorAll('.flame').forEach(f=>f.style.display='none');
+
+document.getElementById('message').style.display='block';
+
+setTimeout(()=>{
+document.getElementById('major').style.display='block';
+},2000);
+
+dessinerEtoiles();
+
+for(let i=0;i<20;i++){
+setTimeout(feu,i*200);
+setTimeout(confetti,i*120);
+}
+}
+
+function feu(){
+let f=document.createElement('div');
+f.className='firework';
+f.innerHTML='✨';
+f.style.left=Math.random()*90+'%';
+f.style.top=Math.random()*60+'%';
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),2000);
+}
+
+function confetti(){
+let c=document.createElement('div');
+c.className='confetti';
+let symbols=['✦','✧','✶','✴'];
+c.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+c.style.left=Math.random()*100+'%';
+c.style.top='-20px';
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),4000);
+}
+
+function dessinerEtoiles(){
+for(let t=0;t<6.28;t+=0.25){
+let x=16*Math.pow(Math.sin(t),3);
+let y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+
+let s=document.createElement('div');
+s.className='star';
+s.innerHTML='✦';
+s.style.left=(50+x*1.2)+'%';
+s.style.top=(45-y*1.2)+'%';
+document.body.appendChild(s);
+}
+}
+
+</script>
+
+</body>
+</html>
